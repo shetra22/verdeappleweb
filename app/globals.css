@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --verde-emerald: #0b2419;
+  --verde-forest: #123d2b;
+  --verde-apple: #78b957;
+  --verde-gold: #c9a45c;
+  --verde-ivory: #f5f3e9;
+  --verde-black: #050806;
+
+  /* Product gradient backgrounds */
+  --verde-gradient-primary: linear-gradient(
+    135deg,
+    #0b2419 0%,
+    #123d2b 50%,
+    #78b957 100%
+  );
+  --verde-gradient-stage: radial-gradient(
+    ellipse 75% 60% at 50% 42%,
+    rgba(18, 61, 43, 0.55) 0%,
+    rgba(11, 36, 25, 0.65) 38%,
+    rgba(5, 8, 6, 0.98) 82%
+  );
+  --verde-gradient-gold: linear-gradient(
+    120deg,
+    #c9a45c 0%,
+    #f5f3e9 52%,
+    #78b957 100%
+  );
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--verde-black);
+  color: var(--verde-ivory);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: radial-gradient(
+      circle at 50% 0%,
+      rgba(11, 36, 25, 0.65) 0%,
+      rgba(5, 8, 6, 1) 60%
+    ),
+    #050806;
+  color: #ffffff;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+  font-feature-settings: 'ss01' on, 'cv02' on;
+}
+
+/* Custom selection styling using emerald and ivory */
+::selection {
+  background-color: #123d2b;
+  color: #f5f3e9;
+}
+
+::-moz-selection {
+  background-color: #123d2b;
+  color: #f5f3e9;
+}
+
+/* Thin modern scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050806;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #123d2b 0%, #78b957 100%);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #78b957 0%, #c9a45c 100%);
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #123d2b #050806;
+}
+
+/* Responsive editorial typography helpers */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.025em;
+  }
+}
+
+@layer utilities {
+  .verde-headline {
+    font-size: clamp(2.5rem, 6.2vw, 6.25rem);
+    line-height: 0.96;
+    letter-spacing: -0.035em;
+  }
+
+  .verde-subheadline {
+    font-size: clamp(1.75rem, 3.8vw, 3.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.028em;
+  }
+
+  .verde-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+
+  .verde-glass {
+    background: linear-gradient(
+      145deg,
+      rgba(18, 61, 43, 0.28) 0%,
+      rgba(11, 36, 25, 0.52) 55%,
+      rgba(5, 8, 6, 0.78) 100%
+    );
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(245, 243, 233, 0.1);
+  }
+
+  .verde-glass-gold {
+    background: linear-gradient(
+      145deg,
+      rgba(201, 164, 92, 0.14) 0%,
+      rgba(11, 36, 25, 0.65) 55%,
+      rgba(5, 8, 6, 0.85) 100%
+    );
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(201, 164, 92, 0.26);
+  }
+
+  .verde-text-gradient {
+    background: linear-gradient(125deg, #f5f3e9 15%, #c9a45c 55%, #78b957 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .verde-text-shimmer {
+    background: linear-gradient(
+      110deg,
+      #f5f3e9 20%,
+      #c9a45c 45%,
+      #78b957 65%,
+      #f5f3e9 85%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: verdeShimmer 4.5s linear infinite;
+  }
+
+  .verde-glow-orb {
+    background: radial-gradient(
+      circle,
+      rgba(120, 185, 87, 0.24) 0%,
+      rgba(201, 164, 92, 0.08) 42%,
+      transparent 72%
+    );
+    filter: blur(48px);
+    pointer-events: none;
+  }
+
+  .verde-fade-mask {
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 12%,
+      black 88%,
+      transparent 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .verde-text-shimmer,
+  .animate-float-slow,
+  .animate-pulse-soft {
+    animation: none !important;
+  }
+}
